@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keuangan Pribadi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<h1>Keuangan Pribadi</h1>
+<p class="sub">Catat pemasukan dan pengeluaran. Data tersimpan di perangkat Anda (LocalStorage).</p>
+
+<div class="sum">
+<div class="card"><div class="l">Pemasukan</div><div class="v in" id="sIn">Rp0</div></div>
+<div class="card"><div class="l">Pengeluaran</div><div class="v out" id="sOut">Rp0</div></div>
+<div class="card"><div class="l">Saldo</div><div class="v" id="sBal">Rp0</div></div>
+</div>
+
+<div class="grid">
+<div class="col">
+<div class="card">
+<h2>Tambah transaksi</h2>
+<div class="tog"><button type="button" class="i on" id="tI">Pemasukan</button><button type="button" class="o" id="tO">Pengeluaran</button></div>
+<label for="amt">Jumlah (Rp)</label><input id="amt" type="number" min="0" step="any" inputmode="numeric" placeholder="50000">
+<label for="cat">Kategori</label><select id="cat"></select>
+<label for="dt">Tanggal</label><input id="dt" type="date">
+<label for="nt">Catatan</label><input id="nt" type="text" maxlength="80" placeholder="Opsional">
+<button class="btn" id="add" type="button">Simpan</button>
+</div>
+</div>
+
+<div class="col">
+<div class="card">
+<h2>Grafik 6 bulan terakhir</h2>
+<div class="ov"><svg id="ch" viewBox="0 0 600 230" width="100%" role="img" aria-label="Grafik pemasukan dan pengeluaran per bulan"></svg></div>
+<div class="lg"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div>
+</div>
+<div class="card">
+<h2>Riwayat</h2>
+<div class="fl">
+<div><label for="fT">Jenis</label><select id="fT"><option value="">Semua</option><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></div>
+<div><label for="fC">Kategori</label><select id="fC"></select></div>
+<div><label for="fM">Bulan</label><input id="fM" type="month"></div>
+<div><label for="fQ">Cari</label><input id="fQ" type="search" placeholder="Catatan"></div>
+</div>
+<div id="list"></div>
+</div>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
